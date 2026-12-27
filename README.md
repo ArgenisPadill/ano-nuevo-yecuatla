@@ -1,27 +1,21 @@
 # Año Nuevo en Yecuatla
 
-Un video corto hecho en Python para recibir el 2027 con la escena de Yecuatla:
-la iglesia y sus dos palmeras al atardecer, pero dibujadas con caracteres, en
-arte ASCII a color. No usa ninguna foto, todo se dibuja desde el código.
+Hice este video en Python para recibir el 2027. Es la iglesia de Yecuatla con
+sus dos palmeras al atardecer, pero dibujada con caracteres, en arte ASCII.
+No lleva foto, la escena se dibuja desde el código.
 
-Arriba va la animación y abajo un editor que va escribiendo el programa, como
-en esos videos de programación que se comparten en redes.
+Arriba se ve la animación y abajo un editor que va escribiendo el programa,
+como los videos de programación que luego se comparten.
 
-## Qué hace
+El video dura 12 segundos y sale en vertical, 720 x 1280. Primero cuenta
+3, 2, 1, luego sube un cohete, explota y las chispas forman el "Feliz Año
+Nuevo 2027". También trae música, pero esa igual la genera el programa:
+campanitas, los pitidos de la cuenta y el ruido de la explosión. No ocupé
+ningún archivo de audio.
 
-- Dibuja Yecuatla en arte ASCII: palmeras, torre de la iglesia con su cúpula,
-  reloj y cruz, casas del pueblo con las ventanas encendidas y los cerros.
-- Cuenta 3, 2, 1 con partículas doradas.
-- Lanza un cohete que explota en fuegos artificiales de colores.
-- Las chispas forman el saludo **Feliz Año Nuevo 2027** y luego caen.
-- Trae música de fondo generada por el mismo programa: campanitas, los
-  pitidos de la cuenta, el cohete y la explosión, todo sincronizado.
-- El resultado es un MP4 vertical de 12 segundos, 720 × 1280, listo para
-  compartir en el celular.
+## Para correrlo
 
-## Cómo correrlo
-
-Se necesita Python 3.10 o más nuevo.
+Necesitas Python 3.10 o más nuevo. Yo lo corro así:
 
 ```bash
 python3 -m venv .venv
@@ -30,64 +24,65 @@ pip install pillow imageio-ffmpeg
 python ano_nuevo_yecuatla.py
 ```
 
-Al terminar deja el archivo `yecuatla_2027.mp4` en la misma carpeta.
+Cuando termina deja un archivo que se llama `yecuatla_2027.mp4` en la misma
+carpeta. Tarda como medio minuto en generarse, es normal.
 
-Si tu sistema ya tiene `ffmpeg` instalado, el paquete `imageio-ffmpeg` no es
-indispensable, pero no estorba: el programa usa el que encuentre primero.
+En Debian el `pip install` directo marca error porque el Python del sistema
+viene protegido, por eso uso el entorno virtual. Si ya tienes ffmpeg
+instalado en tu máquina, el `imageio-ffmpeg` casi ni hace falta, el programa
+usa el que encuentre.
 
-### En Google Colab
+## En Colab
 
-También viene el cuaderno `ano_nuevo_yecuatla_colab.ipynb`. Se sube en Colab
-con **Archivo → Subir cuaderno** y se corre con
-**Entorno de ejecución → Ejecutar todo**. El video se genera ahí mismo, se
-puede ver en el cuaderno y se descarga solo al final.
+También dejo el cuaderno `ano_nuevo_yecuatla_colab.ipynb` por si no quieres
+instalar nada. En Google Colab se sube en Archivo > Subir cuaderno y luego
+Entorno de ejecución > Ejecutar todo. Ahí mismo se ve el video y al final se
+descarga solo.
 
-### Un solo fotograma
+## Probar un solo cuadro
 
-Para probar cambios sin generar todo el video:
+Si estás moviendo colores o el texto y no quieres esperar todo el video:
 
 ```bash
 python ano_nuevo_yecuatla.py --frame 7.6
 ```
 
-Eso guarda `fotograma.png` en el segundo que le pidas. Útil para revisar cómo
-se ve el saludo o la escena antes de renderizar completo, porque el video
-tarda unos 30 segundos en generarse.
+Eso guarda una imagen, `fotograma.png`, en el segundo que le pongas. El 7.6
+es donde ya se lee completo el saludo.
 
-## Cómo está armado
+## Cómo está hecho
 
-Todo vive en un solo archivo, `ano_nuevo_yecuatla.py`, sin más dependencias
-que Pillow. Por dentro se divide en partes sencillas:
+Todo está en un solo archivo, `ano_nuevo_yecuatla.py`. La única librería que
+ocupo es Pillow.
 
-- **La escena**: primero se dibuja Yecuatla con formas básicas (rectángulos,
-  elipses, polígonos) y después esa imagen se convierte a una cuadrícula de
-  caracteres. Cada celda lleva un fondo tenue del color que le toca y un
-  carácter más brillante encima; así las palmeras y la cruz, que son
-  siluetas oscuras, no se pierden contra el cielo.
-- **Las partículas**: la cuenta, la explosión y el saludo salen de muestrear
-  puntos de un texto dibujado fuera de pantalla. Cada partícula viaja de su
-  origen a su lugar con un poco de desorden para que no se vea mecánico.
-- **El editor**: es un panel dibujado a mano, con pestaña, números de línea,
-  colores de sintaxis y cursor. El código que se va escribiendo es el mismo
-  que corre el programa, con los nombres reales de las funciones.
-- **La música**: se sintetiza con ondas senoidales y ruido filtrado, nota por
-  nota, y se mezcla al video con ffmpeg. No hay archivos de audio externos.
+La escena primero se dibuja normal, con rectángulos y círculos, y después se
+pasa a una cuadrícula de caracteres. Cada cuadrito lleva un fondo tenue de su
+color y una letra más brillante encima. Eso lo tuve que hacer porque las
+palmeras y la cruz son oscuras y contra el cielo de la tarde se perdían.
 
-## Para cambiarlo a tu gusto
+La cuenta, la explosión y las letras del saludo son partículas. Para sacar
+los puntos dibujo el texto en una imagen aparte y de ahí tomo las
+posiciones. Cada partícula llega a su lugar con un poco de desorden, si no
+se ve muy tieso.
 
-Casi todo lo ajustable está al principio del archivo o en funciones cortas:
+El editor de abajo también está dibujado a mano: la pestaña, los números de
+línea, los colores y el cursor que parpadea. El código que se va escribiendo
+es el mismo que corre, con los nombres reales de las funciones.
 
-- El texto del saludo y el año están en `build_assets()`.
-- Los colores del atardecer y de la escena, en `draw_scene_source()`.
-- La duración total es la constante `DURATION` y la velocidad, `FPS`.
-- La melodía está en `make_music()`, como lista de notas con su tiempo.
-- La semilla `SEED` controla el azar de las partículas; si cambias el número,
-  la explosión sale distinta.
+La música se arma nota por nota con ondas senoidales y un poco de ruido
+filtrado para el cohete y la explosión. Al final ffmpeg mezcla el audio con
+el video.
 
-## Notas
+## Si quieres cambiar algo
 
-- En Debian y derivados, `pip install` directo sobre el Python del sistema
-  marca error de entorno administrado. Por eso las indicaciones usan un
-  entorno virtual; no hace falta forzar nada.
-- Las fuentes se buscan en el sistema (DejaVu) y, si no están, en las que
-  trae matplotlib. En Colab eso ya viene resuelto.
+El texto del saludo y el año están en la función `build_assets()`. Los
+colores del atardecer están en `draw_scene_source()`. La duración es la
+constante `DURATION`, hasta arriba del archivo, y la melodía está en
+`make_music()` como una lista de notas con su tiempo.
+
+También hay una semilla, `SEED`. Si le cambias el número, la explosión sale
+diferente.
+
+## Licencia
+
+MIT. Úsalo, cámbialo y compártelo, nomás deja el aviso de la licencia.
