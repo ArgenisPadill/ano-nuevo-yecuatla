@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""
-Año Nuevo en Yecuatla, recreado en Python.
+"""Año Nuevo en Yecuatla.
 
-Arriba: la escena de Yecuatla (dos palmeras y la torre de la iglesia al
-atardecer) convertida a arte ASCII a color, con cuenta regresiva, cohete,
-fuegos artificiales, el saludo «Feliz Año Nuevo» formado con
-partículas y música de fondo sintetizada en el mismo programa.
-Abajo: un editor donde el código se va escribiendo al mismo tiempo.
-
-Sin fotografía y sin las letras del cartel original: la escena se dibuja
-por código y luego se convierte a caracteres ASCII.
-
-Requisitos: Python 3.10+, Pillow y ffmpeg (o el paquete imageio-ffmpeg,
-que es lo que se usa en Google Colab).
-Uso:
-    python ano_nuevo_yecuatla.py                 # genera el video MP4
-    python ano_nuevo_yecuatla.py --frame 7.5     # guarda un fotograma PNG
+Programa en Python que genera un video vertical para recibir 2027.
 """
 
 from __future__ import annotations
@@ -207,7 +193,7 @@ def _draw_church(draw: ImageDraw.ImageDraw):
 
 
 def _draw_town(draw: ImageDraw.ImageDraw):
-    """Casas del pueblo abajo a la izquierda, con ventanitas encendidas."""
+    """Casas del pueblo abajo a la izquierda, con ventanas encendidas."""
     rng = random.Random(SEED)
     x = -10
     while x < 440:
@@ -530,10 +516,7 @@ def draw_editor(img, t):
 
 # --------------------------------------------------------------------- música
 def make_music() -> Path:
-    """Música de fondo sintetizada: campanitas, cuenta, cohete y explosión.
-
-    Melodía original generada con ondas senoidales, sin archivos externos.
-    Devuelve la ruta de un WAV temporal listo para mezclar con el video.
+    """Música de fondo sintetizada: campanas, cuenta, cohete y explosión.
     """
     sr = 44100
     total = int(sr * DURATION)
@@ -544,7 +527,7 @@ def make_music() -> Path:
         return 440.0 * 2 ** ((midi - 69) / 12)
 
     def note(start, midi, dur, amp=0.22, pan=0.0):
-        """Nota tipo campanita/marimba con armónicos y caída suave."""
+        """Nota tipo campana/marimba con armónicos y caída suave."""
         f = freq(midi)
         i0, n = int(start * sr), int(dur * sr)
         left, right = math.sqrt((1 - pan) / 2), math.sqrt((1 + pan) / 2)
@@ -591,7 +574,7 @@ def make_music() -> Path:
     noise(4.7, 1.5, amp=1.15, lowpass=0.10)
     note(4.7, 36, 1.1, amp=0.42)
 
-    # Celebración: melodía original de campanitas sobre C - G - Am - F.
+    # Celebración: melodía original de campanas sobre C - G - Am - F.
     melody = [
         (4.7, 76), (4.95, 79), (5.2, 84), (5.45, 79),
         (5.7, 81), (5.95, 79), (6.2, 76), (6.45, 74),
